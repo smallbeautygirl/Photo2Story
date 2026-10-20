@@ -13,10 +13,14 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 OUT_DIR = Path(__file__).parent
-FONT_PATH = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
+FONT_PATH_CANDIDATES = [
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",  # Linux (CI / original authoring machine)
+    "/System/Library/Fonts/PingFang.ttc",  # macOS
+    "/System/Library/Fonts/STHeiti Medium.ttc",  # macOS fallback (no PingFang.ttc on this machine)
+]
 FONT_FAMILY = "'Noto Sans CJK TC', 'Noto Sans CJK SC', 'PingFang TC', 'Microsoft JhengHei', sans-serif"
 
-W, H = 1140, 400
+W, H = 1100, 400
 PNG_SCALE = 3
 INK = "#000000"
 MUTED = "#555555"
@@ -45,12 +49,12 @@ class Box:
 
 
 BOXES = [
-    Box(20, 110, 120, 120, "輸入", "", ("N 張照片", "主題脈絡（可選）", "繪本風格", "目標語言"), dashed=True),
-    Box(180, 95, 170, 150, "第一階段", "照片選取", ("CLIP 分群／LLM 選片", "VLM 英文描述", "依拍攝時間排序"), "實驗變因：選片模式、脈絡來源"),
-    Box(540, 40, 180, 130, "第二階段", "故事文字生成", ("先推論故事大綱（可關閉）", "逐頁生成 k 頁文字"), "實驗變因：因果推論開關"),
-    Box(540, 230, 180, 130, "第三階段", "插畫生成", ("FLUX.1-dev 文生圖", "風格 LoRA", "角色延續（文字／影像）"), "實驗變因：前頁插畫參考（將實作）"),
-    Box(800, 95, 170, 150, "第四階段", "跨頁組裝", ("文字安全區偵測", "半透明墊底", "注音標註、PDF 輸出"), ""),
-    Box(1010, 125, 110, 90, "輸出", "", ("繪本 PDF", "（k 個跨頁）"), dashed=True),
+    Box(20, 110, 130, 120, "輸入", "", ("N 張照片", "主題脈絡（可選）", "繪本風格", "目標語言"), dashed=True),
+    Box(190, 105, 190, 130, "第一階段", "照片選取", ("CLIP 分群／LLM 選取", "VLM 英文描述", "依拍攝時間排序"), "實驗變因：照片選取模式、脈絡來源"),
+    Box(450, 50, 190, 110, "第二階段", "故事文字生成", ("先推論故事大綱（可關閉）", "逐頁生成 k 頁文字"), "實驗變因：因果推論開關"),
+    Box(450, 230, 190, 130, "第三階段", "插畫生成", ("FLUX.1-dev 文生圖", "風格 LoRA", "角色延續（文字／影像）"), "實驗變因：前頁插畫參考（將實作）"),
+    Box(710, 105, 190, 130, "第四階段", "跨頁組裝", ("文字安全區偵測", "半透明墊底", "注音標註、PDF 輸出"), ""),
+    Box(970, 130, 120, 80, "輸出", "", ("繪本 PDF", "（k 個跨頁）"), dashed=True),
 ]
 INPUT, S0, S1, S2, S3, OUTPUT = BOXES
 
@@ -99,22 +103,22 @@ def svg() -> str:
         parts.append(f"<polyline points='{d}' fill='none' stroke='{INK}' stroke-width='{RULE}' marker-end='url(#arrow)'/>")
         if label:
             lx, ly, anchor = label_anchor(pts)
-            parts.append(f"<text x='{lx:.1f}' y='{ly:.1f}' font-size='11' fill='{MUTED}' text-anchor='{anchor}'>{label}</text>")
+            parts.append(f"<text x='{lx:.1f}' y='{ly:.1f}' font-size='12' fill='{MUTED}' text-anchor='{anchor}'>{label}</text>")
     for box in BOXES:
         dash = " stroke-dasharray='4 3'" if box.dashed else ""
         parts.append(f"<rect x='{box.x}' y='{box.y}' width='{box.w}' height='{box.h}' fill='white' stroke='{INK}' stroke-width='{RULE}'{dash}/>")
-        y = box.y + 22
-        parts.append(f"<text x='{box.cx:.1f}' y='{y}' font-size='13' font-weight='bold' text-anchor='middle' fill='{INK}'>{box.title}</text>")
+        y = box.y + 24
+        parts.append(f"<text x='{box.cx:.1f}' y='{y}' font-size='15' font-weight='bold' text-anchor='middle' fill='{INK}'>{box.title}</text>")
         if box.subtitle:
-            y += 18
-            parts.append(f"<text x='{box.cx:.1f}' y='{y}' font-size='13' text-anchor='middle' fill='{INK}'>{box.subtitle}</text>")
-            y += 6
+            y += 20
+            parts.append(f"<text x='{box.cx:.1f}' y='{y}' font-size='14' text-anchor='middle' fill='{INK}'>{box.subtitle}</text>")
+            y += 7
             parts.append(f"<line x1='{box.x + 14}' y1='{y}' x2='{box.x + box.w - 14}' y2='{y}' stroke='{INK}' stroke-width='0.8'/>")
         for line in box.lines:
-            y += 19
-            parts.append(f"<text x='{box.cx:.1f}' y='{y}' font-size='11.5' text-anchor='middle' fill='{INK}'>{line}</text>")
+            y += 21
+            parts.append(f"<text x='{box.cx:.1f}' y='{y}' font-size='13' text-anchor='middle' fill='{INK}'>{line}</text>")
         if box.note:
-            parts.append(f"<text x='{box.cx:.1f}' y='{box.y + box.h + 16}' font-size='10.5' text-anchor='middle' fill='{MUTED}'>{box.note}</text>")
+            parts.append(f"<text x='{box.cx:.1f}' y='{box.y + box.h + 17}' font-size='11.5' text-anchor='middle' fill='{MUTED}'>{box.note}</text>")
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -122,12 +126,16 @@ def svg() -> str:
 # ---------------------------------------------------------------- PNG (Pillow)
 def _font(size: float) -> ImageFont.FreeTypeFont:
     px = int(round(size * PNG_SCALE))
-    for index in (3, 2, 0):  # prefer the TC face; fall back to any face in the collection
-        try:
-            return ImageFont.truetype(FONT_PATH, px, index=index)
-        except OSError:
-            continue
-    return ImageFont.load_default()
+    for path in FONT_PATH_CANDIDATES:
+        for index in (3, 2, 0):  # prefer the TC face; fall back to any face in the collection
+            try:
+                return ImageFont.truetype(path, px, index=index)
+            except OSError:
+                continue
+    raise RuntimeError(
+        "No usable CJK font found among FONT_PATH_CANDIDATES; "
+        "the PNG preview would silently fall back to a non-CJK default font."
+    )
 
 
 def _s(v: float) -> int:
@@ -162,25 +170,25 @@ def png() -> Image.Image:
         _arrowhead(draw, px, py, qx, qy)
         if label:
             lx, ly, anchor = label_anchor(pts)
-            _text(draw, lx, ly, label, 11, anchor={"middle": "ms", "end": "rs"}[anchor], fill=MUTED)
+            _text(draw, lx, ly, label, 12, anchor={"middle": "ms", "end": "rs"}[anchor], fill=MUTED)
     for box in BOXES:
         rect = [_s(box.x), _s(box.y), _s(box.x + box.w), _s(box.y + box.h)]
         if box.dashed:
             _dashed_rect(draw, rect)
         else:
             draw.rectangle(rect, fill="white", outline=INK, width=_s(RULE))
-        y = box.y + 22
-        _text(draw, box.cx, y, box.title, 13, anchor="ms", fill=INK, bold=True)
+        y = box.y + 24
+        _text(draw, box.cx, y, box.title, 15, anchor="ms", fill=INK, bold=True)
         if box.subtitle:
-            y += 18
-            _text(draw, box.cx, y, box.subtitle, 13, anchor="ms", fill=INK)
-            y += 6
+            y += 20
+            _text(draw, box.cx, y, box.subtitle, 14, anchor="ms", fill=INK)
+            y += 7
             draw.line([(_s(box.x + 14), _s(y)), (_s(box.x + box.w - 14), _s(y))], fill=INK, width=_s(0.8))
         for line in box.lines:
-            y += 19
-            _text(draw, box.cx, y, line, 11.5, anchor="ms", fill=INK)
+            y += 21
+            _text(draw, box.cx, y, line, 13, anchor="ms", fill=INK)
         if box.note:
-            _text(draw, box.cx, box.y + box.h + 16, box.note, 10.5, anchor="ms", fill=MUTED)
+            _text(draw, box.cx, box.y + box.h + 17, box.note, 11.5, anchor="ms", fill=MUTED)
     return img
 
 
