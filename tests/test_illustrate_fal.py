@@ -326,6 +326,21 @@ def test_seed_differs_between_albums(fake_fal, tmp_path):
     assert disneyland_seed != legoland_seed
 
 
+def test_seed_offset_shifts_every_page_seed_by_the_same_amount(fake_fal, tmp_path):
+    photos = [_photo(tmp_path / "album" / f"{i}.jpg", (500, 375)) for i in range(2)]
+    scenes = ["a family at a castle", "a child on a ride"]
+
+    generate_illustrations_fal(scenes, "ghibli", {}, str(tmp_path / "base"), source_photo_paths=photos)
+    base_seeds = [arguments["seed"] for _, arguments in fake_fal]
+    fake_fal.clear()
+    generate_illustrations_fal(
+        scenes, "ghibli", {"seed_offset": 2}, str(tmp_path / "shifted"), source_photo_paths=photos
+    )
+    shifted_seeds = [arguments["seed"] for _, arguments in fake_fal]
+
+    assert shifted_seeds == [seed + 2 for seed in base_seeds]
+
+
 def test_blank_retry_moves_to_next_seed_and_records_the_seed_used(monkeypatch, tmp_path):
     import json
 

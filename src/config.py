@@ -35,6 +35,9 @@ class Stage2Config(TypedDict):
     # Text model that describes the book's recurring characters for every fal
     # prompt; without it the photo descriptions are concatenated instead.
     character_description_model: NotRequired[str]
+    # Added to every page's fixed seed: picks a different but still reproducible
+    # sample when the default one fails (e.g. FLUX drawing a book page).
+    seed_offset: NotRequired[int]
 
 
 class Stage3Config(TypedDict):

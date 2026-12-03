@@ -238,7 +238,7 @@ def generate_illustrations_fal(
     for i, scene in enumerate(scenes):
         arguments = _base_arguments(_build_prompt(scene, preset, character_description), preset)
         if source_photo_paths is not None:
-            arguments["seed"] = _page_seed(Path(source_photo_paths[i]), i)
+            arguments["seed"] = _page_seed(Path(source_photo_paths[i]), i) + config.get("seed_offset", 0)
         page_endpoint = endpoint
         reference_path = _reference_image_path(
             reference_mode, i, saved_paths, source_photo_paths, output_path

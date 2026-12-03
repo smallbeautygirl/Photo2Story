@@ -1,0 +1,32 @@
+# Chapter-3 running example: demo_gemma.yaml plus the two knobs the thesis
+# figures need. Keep demo_gemma.yaml untouched so the chapter-4 runs stay as
+# they were.
+stage0:
+  mode: hybrid
+  clip_model: ViT-B-32
+  clip_pretrained: openai
+  vlm_model: gemma4:31b-it-q4_K_M
+  llm_model: gemma4:31b-it-q4_K_M
+  k: 4
+
+stage1:
+  model: gemma4:31b-it-q4_K_M
+  context_mode: full
+  use_causal_inference: true
+  reading_level: standard
+
+stage2:
+  backend: fal
+  character_description_model: gemma4:31b-it-q4_K_M
+  base_model: runwayml/stable-diffusion-v1-5
+  use_ipadapter: true
+  use_stylealigned: false
+  style_image_path: null
+  # The default per-page seed draws FLUX into painting a book page on two of
+  # the four ThemePark_11 spreads, and offset 1 still does on one; offset 2 is
+  # the first sample with all four spreads clean.
+  seed_offset: 2
+
+stage3:
+  output_format: pdf
+  page_layout: picture_book_spread
