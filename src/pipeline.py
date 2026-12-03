@@ -1,4 +1,5 @@
 from __future__ import annotations
+import json
 from pathlib import Path
 from src.config import PipelineConfig
 from src.stages.stage0_select import run_stage0
@@ -33,6 +34,10 @@ class StoryPipeline:
         out.mkdir(parents=True, exist_ok=True)
 
         stage0 = run_stage0(image_paths, context, self.config["stage0"])
+        (out / "stage0_diagnostics.json").write_text(
+            json.dumps(stage0.get("diagnostics", {}), ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
         stage1_context = stage0.get("effective_context") or context
         stage1 = run_stage1(stage0, stage1_context, style, language, self.config["stage1"])
         ordered_descriptions = [
