@@ -88,6 +88,7 @@ Rules:
 - Each page: {sentences} ({length_hint})
 - {vocab}
 - Every sentence must be grammatically complete and natural in the target language -- do not drop prepositions, particles, or verb-complement markers just to shorten a sentence (e.g. Chinese needs 在/著/地 where a natural sentence would use them, not a telegraphic string of nouns)
+- Translate every word: no word may be left in another language inside a sentence (e.g. never "fluffy 的小羊" in Chinese; write 毛茸茸的小羊)
 - Pages must connect naturally: use techniques like a recurring character or object reappearing, a consequence following from the previous page's event, or the same setting carrying across pages -- vary which technique you use rather than repeating one every page
 - Warm, child-friendly tone
 - All page text must be written in language "{language}" (BCP 47)

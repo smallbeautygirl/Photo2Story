@@ -184,6 +184,28 @@ def test_generate_story_prompt_requires_grammatical_completeness(mocker):
     assert "grammatically complete" in prompt
 
 
+def test_generate_story_prompt_forbids_untranslated_words(mocker):
+    """A real zh-tw page came back as 「像雲朵一樣 fluffy 的小羊」: the language rule
+    held for the sentence but let one English adjective through."""
+    mock_generate = mocker.patch(
+        "src.stages.stage1_story.generate_text",
+        return_value='["A."]',
+    )
+
+    generate_story(
+        descriptions={"p1.jpg": "a"},
+        narrative="arc",
+        context="ctx",
+        style="ghibli",
+        language="zh-tw",
+        model_name="gemini-2.5-flash",
+        reading_level="standard",
+    )
+
+    prompt = mock_generate.call_args[0][0]
+    assert "no word may be left in another language" in prompt
+
+
 def test_generate_story_prompt_pins_each_page_to_its_photo(mocker):
     """Each page is illustrated from its own photo, so the story must not move
     scenes around -- confirmed against a real CUFED run where the LLM moved the

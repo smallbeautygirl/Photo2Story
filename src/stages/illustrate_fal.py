@@ -183,7 +183,7 @@ def _build_prompt(scene: str, preset: StylePreset, character_description: str = 
     prompt = f"{prompt} {ANATOMY_QUALITY_HINT}, {TEXT_QUALITY_HINT}."
     if character_description:
         prompt = (
-            f"{prompt} Recurring characters across the book: {character_description}."
+            f"{prompt} The same people appear in every scene: {character_description}."
         )
     return prompt
 

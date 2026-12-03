@@ -430,8 +430,24 @@ def test_given_character_description_replaces_the_concatenated_scenes(fake_fal, 
     )
 
     second_prompt = fake_fal[1][1]["prompt"]
-    assert "Recurring characters across the book: two girls in pink" in second_prompt
+    assert "The same people appear in every scene: two girls in pink" in second_prompt
     assert "castle" not in second_prompt
+
+
+def test_character_suffix_never_says_book(fake_fal, tmp_path):
+    """FLUX reads 'across the book' literally and paints the spread as a photo of
+    an open book; confirmed on two seeds where only this phrase differed."""
+    generate_illustrations_fal(
+        ["a family on a rocket ride"],
+        "ghibli",
+        {},
+        str(tmp_path),
+        character_description="two girls and two men",
+    )
+
+    prompt = fake_fal[0][1]["prompt"]
+    assert "The same people appear in every scene:" in prompt
+    assert "book" not in prompt.split("The same people appear")[1]
 
 
 def test_run_stage2_describes_the_characters_once_per_book_with_the_configured_model(mocker):
