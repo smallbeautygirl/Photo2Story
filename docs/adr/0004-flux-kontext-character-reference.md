@@ -42,6 +42,11 @@ text prompt.
   mechanism from this image-conditioning approach. The name collision should
   be resolved (e.g. rename that function to `_build_character_description`)
   when this ships, to avoid confusing the two in code.
-- Not yet implemented — this ADR records the decision reached in the
-  2026-08-11 grilling session; the code change (`illustrate_fal.py`, config
-  schema, tests) is a separate task.
+- Status (2026-12-04): implemented. `stage2.character_reference` offers three
+  sources, not the single rolling window above: `previous_spread` (the one
+  spread before, not 1–2), `character_sheet` (the first spread edited down to
+  the people on white, then used for every later spread) and `source_photo`
+  (each spread conditioned on its own photo). Page seeds are fixed per album
+  and page (plus `seed_offset`) so the conditions differ only in their
+  reference image. The recurring-characters suffix was reworded in b25cdb4
+  after "across the book" made FLUX paint spreads as photographed books.
