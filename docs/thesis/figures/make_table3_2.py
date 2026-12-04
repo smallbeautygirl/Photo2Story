@@ -11,8 +11,12 @@ DESCRIPTION_CHARS = 110
 
 
 def _abridge(text: str, limit: int) -> str:
+    """Cut at a word boundary so the table never shows a half word."""
     text = " ".join(text.split())
-    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+    if len(text) <= limit:
+        return text
+    cut = text.rfind(" ", 0, limit)
+    return text[: cut if cut > 0 else limit - 1].rstrip() + "…"
 
 
 def main() -> None:

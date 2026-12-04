@@ -36,7 +36,7 @@ Photo2Story 先從使用者上傳的照片中選出少數幾張，再依這些�
 
 ![圖 3-2　第一階段的照片選取](figures/fig3-2-selection.png)
 
-**圖 3-2　第一階段的照片選取。** 相簿共 46 張，故事主題為使用者提供的「a family trip to Disneyland with the kids」。每張照片標示所屬的視覺分群與相關性分數，加框者為混合過濾法選出的 4 張。照片來源：Flickr 使用者 Thomas Kriese，CC BY 2.0。
+**圖 3-2　第一階段的照片選取。** 相簿共 46 張，故事主題為使用者提供的「a family trip to Disneyland with the kids」。每張照片標示所屬的視覺分群，加框者為混合過濾法選出的 4 張，並標示其相關性分數。本例四張候選的分數皆高於門檻，未發生替換。照片來源：Flickr 使用者 Thomas Kriese，CC BY 2.0。
 
 本階段除了選取結果、描述與最終生效的故事主題之外，也保留分群、評分與替換的中間結果，供第四章分析選取的原因。
 
@@ -54,9 +54,9 @@ Photo2Story 先從使用者上傳的照片中選出少數幾張，再依這些�
 
 | 頁 | 照片描述（節錄） | 生成的頁面文字 |
 |---|---|---|
-| 1 | In a brightly colored restaurant, two young girls pose for a photo with a person dressed as Pluto wearing a c… | 在色彩繽紛的餐廳裡，兩個小女孩和戴著廚師帽的布魯圖拍了照。大家笑得好開心，這場迪士尼之旅正式開始了！ |
-| 2 | In a brightly lit outdoor area with blue walls and gold accents, a young girl in a red jacket and plaid short… | 吃飽後，小女孩在金色的牆邊發現了一個神奇的小東西。爸爸和爺爺溫柔地陪在她身邊，一起好奇地觀察著。 |
-| 3 | People of various ages are riding in colorful, rocket-shaped vehicles on a mechanical amusement park ride. Th… | 接著，全家人坐上色彩鮮豔的火箭飛船，在空中輕快地飛翔。風在耳邊吹過，孩子們興奮地大聲歡呼起來！ |
+| 1 | In a brightly colored restaurant, two young girls pose for a photo with a person dressed as Pluto wearing a… | 在色彩繽紛的餐廳裡，兩個小女孩和戴著廚師帽的布魯圖拍了照。大家笑得好開心，這場迪士尼之旅正式開始了！ |
+| 2 | In a brightly lit outdoor area with blue walls and gold accents, a young girl in a red jacket and plaid… | 吃飽後，小女孩在金色的牆邊發現了一個神奇的小東西。爸爸和爺爺溫柔地陪在她身邊，一起好奇地觀察著。 |
+| 3 | People of various ages are riding in colorful, rocket-shaped vehicles on a mechanical amusement park ride.… | 接著，全家人坐上色彩鮮豔的火箭飛船，在空中輕快地飛翔。風在耳邊吹過，孩子們興奮地大聲歡呼起來！ |
 | 4 | A crowd of people is gathered in silhouette at a theme park, watching a fireworks display over a brightly lit… | 夜晚降臨，紫色的城堡上方綻放出燦爛的煙火。大家靜靜地看著夜空，心中充滿了溫暖與驚喜。 |
 
 ## 3.5 第三階段：插畫生成（Illustration Generation）
@@ -77,7 +77,7 @@ Photo2Story 先從使用者上傳的照片中選出少數幾張，再依這些�
 
 ![圖 3-4　角色延續的四種條件](figures/fig3-4-reference-sources.png)
 
-**圖 3-4　角色延續的四種條件。** 每列為一種參考影像來源，每欄為一頁，四列的第 1 頁相同。純文字條件下角色外觀逐頁改變，前一頁與角色設定圖條件下較為穩定，原始照片條件則未完成重繪。右側為第三列所參考的角色設定圖。
+**圖 3-4　角色延續的四種條件。** 每列為一種參考影像來源，每欄為一頁。前三列的第 1 頁沒有參考可用，皆以純文字生成，因此相同。右側為第三列所參考的角色設定圖。各條件的比較留待第四章。
 
 ## 3.6 第四階段：跨頁組裝
 
