@@ -1,0 +1,8 @@
+{
+  "name": "photo2story-docs-tooling",
+  "private": true,
+  "description": "Node tooling for exporting thesis chapters to Word (scripts/export_chapter_docx.js)",
+  "devDependencies": {
+    "docx": "^9.5.1"
+  }
+}

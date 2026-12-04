@@ -224,3 +224,5 @@ logs/
 
 # Superpowers brainstorm session state (ephemeral: ports, tokens, timestamps)
 .superpowers/brainstorm/
+# Node tooling for the thesis Word export
+node_modules/

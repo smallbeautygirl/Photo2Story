@@ -22,10 +22,9 @@ stage2:
   use_ipadapter: true
   use_stylealigned: false
   style_image_path: null
-  # The default per-page seed draws FLUX into painting a book page on two of
-  # the four ThemePark_11 spreads, and offset 1 still does on one; offset 2 is
-  # the first sample with all four spreads clean.
-  seed_offset: 2
+  # Shift all page seeds together if a default sample has an artifact; the
+  # book-page failure that first needed this turned out to be a prompt bug.
+  seed_offset: 0
 
 stage3:
   output_format: pdf

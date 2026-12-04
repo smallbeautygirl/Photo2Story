@@ -95,8 +95,19 @@ def grid(
     return sheet
 
 
+DOCX_WIDTH = 1650
+DOCX_JPEG_QUALITY = 88
+
+
 def save(image: Image.Image, name: str, width: int = OUTPUT_WIDTH) -> Path:
+    """Write the print-resolution PNG and a half-size JPEG sibling.
+
+    The Word export embeds the JPEG (a few hundred KB each) so the chapter
+    stays small enough to send; the PNG is the master for print.
+    """
     out = FIG_DIR / name
-    fit_width(image, width).save(out, optimize=True)
+    master = fit_width(image, width)
+    master.save(out, optimize=True)
+    fit_width(master, DOCX_WIDTH).save(out.with_suffix(".jpg"), quality=DOCX_JPEG_QUALITY)
     print(out)
     return out

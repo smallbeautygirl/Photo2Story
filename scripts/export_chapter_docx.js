@@ -85,17 +85,46 @@ function note(text) {
   });
 }
 
+const IMAGE_MAX_WIDTH_PX = 620; // text width at 96 dpi
+const IMAGE_MAX_HEIGHT_PX = 760; // keeps a tall figure and its caption on one page
+
+function pngSize(data) {
+  // IHDR is always the first chunk: width and height are big-endian uint32 at bytes 16 and 20.
+  return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
+}
+
+function jpegSize(data) {
+  // Walk the JPEG markers to the first SOF segment, which holds height then width.
+  let offset = 2;
+  while (offset < data.length) {
+    const marker = data.readUInt16BE(offset);
+    const length = data.readUInt16BE(offset + 2);
+    if (marker >= 0xffc0 && marker <= 0xffcf && marker !== 0xffc4 && marker !== 0xffc8) {
+      return { height: data.readUInt16BE(offset + 5), width: data.readUInt16BE(offset + 7) };
+    }
+    offset += 2 + length;
+  }
+  throw new Error("no SOF marker in JPEG");
+}
+
 function image(mdPath, altText, baseDir) {
   const png = path.resolve(baseDir, mdPath.replace(/\.svg$/, ".png"));
-  const data = fs.readFileSync(png);
-  // Scale to text width; the figure is 3420x1200 px.
-  const widthPx = 620;
-  const heightPx = Math.round(widthPx * 1200 / 3420);
+  // A .jpg sibling (written by figlib.save) is the half-size copy meant for Word.
+  const jpg = png.replace(/\.png$/, ".jpg");
+  const useJpeg = fs.existsSync(jpg);
+  const data = fs.readFileSync(useJpeg ? jpg : png);
+  const { width, height } = useJpeg ? jpegSize(data) : pngSize(data);
+  let widthPx = IMAGE_MAX_WIDTH_PX;
+  let heightPx = Math.round(widthPx * height / width);
+  if (heightPx > IMAGE_MAX_HEIGHT_PX) {
+    heightPx = IMAGE_MAX_HEIGHT_PX;
+    widthPx = Math.round(heightPx * width / height);
+  }
   return new Paragraph({
     alignment: AlignmentType.CENTER,
     spacing: { before: 240, after: 120 },
     keepNext: true, // keep the caption on the same page as the figure
-    children: [new ImageRun({ type: "png", data, transformation: { width: widthPx, height: heightPx }, altText: { title: altText, description: altText, name: altText } })],
+    children: [new ImageRun({ type: useJpeg ? "jpg" : "png", data, transformation: { width: widthPx, height: heightPx }, altText: { title: altText, description: altText, name: altText } })],
   });
 }
 
